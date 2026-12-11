@@ -40,3 +40,10 @@ export function formatTime(iso: string): Pair {
     ur: `${urduPeriod(hour)} ${hour % 12 || 12}:${minutes} بجے`,
   };
 }
+
+/** "20:30" → "8:30 PM" (a time of day from the event schedules in invite.ts). */
+export function formatClock(hhmm: string): string {
+  const [h, m = "00"] = hhmm.split(":");
+  const hour = Number(h);
+  return `${hour % 12 || 12}:${m.padStart(2, "0")} ${hour < 12 ? "AM" : "PM"}`;
+}

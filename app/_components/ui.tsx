@@ -1,5 +1,5 @@
 import type { AnchorHTMLAttributes, CSSProperties, ReactNode } from "react";
-import { cx } from "../../lib/cx";
+import { cx } from "../lib/cx";
 import { Heart } from "./Icons";
 
 /** Bootstrap's centred page column (750 / 970 / 1170px wide), with 15px of side padding. */
@@ -38,7 +38,7 @@ export function Btn({
   children,
   ...rest
 }: {
-  tone?: "primary" | "info";
+  tone?: "primary" | "info" | "outline";
   className?: string;
   children: ReactNode;
 } & AnchorHTMLAttributes<HTMLAnchorElement>) {
@@ -46,11 +46,13 @@ export function Btn({
     <a
       {...rest}
       className={cx(
-        "mr-1 mb-1 inline-block cursor-pointer rounded-[30px] border-2 px-5 py-2 text-center align-middle font-didact text-base leading-[1.42857] font-normal whitespace-nowrap text-white select-none",
-        "outline-none transition-colors duration-500 hover:text-white focus:text-white print:hidden",
+        "mr-1 mb-1 inline-block cursor-pointer rounded-[30px] border-2 px-5 py-2 text-center align-middle font-didact text-base leading-[1.42857] font-normal whitespace-nowrap select-none",
+        "outline-none transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wd-gold print:hidden",
         tone === "primary"
-          ? "border-wd-navy bg-wd-navy hover:border-[#153f7e] hover:bg-[#153f7e]"
-          : "border-[#5bc0de] bg-[#5bc0de] hover:border-[#46b8da] hover:bg-[#46b8da]",
+          ? "border-wd-navy bg-wd-navy text-white hover:border-[#153f7e] hover:bg-[#153f7e] hover:text-white focus:text-white"
+          : tone === "outline"
+            ? "border-wd-navy/80 bg-transparent text-wd-navy hover:bg-wd-navy hover:text-white"
+            : "border-[#5bc0de] bg-[#5bc0de] text-white hover:border-[#46b8da] hover:bg-[#46b8da] hover:text-white focus:text-white",
         className,
       )}
     >

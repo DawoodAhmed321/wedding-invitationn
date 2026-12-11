@@ -1,13 +1,19 @@
-import { googleCalendarUrl } from "../../lib/calendar";
-import { formatParts, formatTime } from "../../lib/format";
-import { mainEvent } from "../../lib/invite";
+"use client";
+
+import { use } from "react";
+import { googleCalendarUrl } from "../lib/calendar";
+import { formatParts, formatTime } from "../lib/format";
+import type { InviteEvent } from "../lib/invite";
 import { CountdownCircles } from "./CountdownCircles";
 import { Fade } from "./Fade";
 import { Star } from "./Icons";
+import { useNextEvent } from "./NextEvent";
 import { Btn, Container, Flower, HeartRule, NARROW } from "./ui";
 
 /** "Counting down to our big day": a wedding card with four gold-ringed circles. */
-export function Countdown() {
+export function Countdown({ events }: { events: Promise<InviteEvent[]> }) {
+  // counts down to the guest's next event: the Mehndi, then (the day after it) the Nikah…
+  const mainEvent = useNextEvent(use(events));
   const { weekday, day, monthYear } = formatParts(mainEvent.start);
   return (
     <section

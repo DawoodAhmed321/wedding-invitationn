@@ -1,4 +1,4 @@
-import { ogAlt, renderOgImage } from "../lib/og";
+import { ogAlt, renderOgImage } from "./lib/og";
 
 // Each route needs its own copy: a page that sets its own `openGraph`
 // metadata does not inherit the parent's preview image.

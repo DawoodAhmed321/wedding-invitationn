@@ -10,7 +10,7 @@ import {
   Yanone_Kaffeesatz,
 } from "next/font/google";
 
-// The fonts of the English page. Cormorant Garamond and Amiri come from app/layout.tsx.
+// The fonts of the invitation. Cormorant Garamond and Amiri come from app/layout.tsx.
 // Only the regular weight is loaded (the template did the same), so "bold" is the browser's
 // own bolding, exactly as the original looked. (next/font needs these options written out
 // literally, so they are not shared.)

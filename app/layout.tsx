@@ -1,13 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Amiri,
-  Cormorant_Garamond,
-  Geist,
-  Great_Vibes,
-  Noto_Nastaliq_Urdu,
-} from "next/font/google";
+import { Amiri, Cormorant_Garamond, Geist } from "next/font/google";
 import "./globals.css";
-import "./invite.css";
 
 const sans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const serif = Cormorant_Garamond({
@@ -16,9 +9,7 @@ const serif = Cormorant_Garamond({
   weight: ["400", "500", "600"],
   style: ["normal", "italic"],
 });
-const script = Great_Vibes({ variable: "--f-script", subsets: ["latin"], weight: "400" });
 const arabic = Amiri({ variable: "--f-arabic", subsets: ["arabic", "latin"], weight: ["400", "700"] });
-const urdu = Noto_Nastaliq_Urdu({ variable: "--f-urdu", subsets: ["arabic", "latin"] });
 
 const title = "You're Invited · A Wedding Invitation";
 const description = "A very special invitation is waiting for you. Tap to open it.";
@@ -49,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${sans.variable} ${serif.variable} ${script.variable} ${arabic.variable} ${urdu.variable}`}
+      className={`${sans.variable} ${serif.variable} ${arabic.variable}`}
     >
       <body>{children}</body>
     </html>

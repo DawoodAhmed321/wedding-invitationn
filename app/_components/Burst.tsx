@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { cx } from "../../lib/utils";
+import { cx } from "../lib/utils";
 
 const COLORS = ["#e4cd96", "#ffffff", "#82bfe3"];
 

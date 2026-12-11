@@ -1,10 +1,10 @@
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
-import { formatParts, formatTime } from "../../lib/format";
-import { invite, mainEvent } from "../../lib/invite";
+import { invite, type InviteEvent } from "../lib/invite";
 import { Fade } from "./Fade";
 import { Gallery, type Photo } from "./Gallery";
-import { MapIcon, PhoneIcon, ShirtIcon, Star, TransportIcon, WhatsAppIcon } from "./Icons";
+import { Heart, MapIcon, PhoneIcon, ShirtIcon, Star, TransportIcon, WhatsAppIcon } from "./Icons";
+import { NextEventWhen } from "./NextEvent";
 import { PrintButton } from "./PrintButton";
 import { Btn, Container, Flower, H2, HeartRule, NARROW, Ornament, WIDE, paper } from "./ui";
 
@@ -339,9 +339,9 @@ export function LookingForward() {
 
 /* ───────────────────────────── Footer ───────────────────────────── */
 
-export function Footer() {
+export async function Footer({ events }: { events: Promise<InviteEvent[]> }) {
   const { groom, bride } = invite.couple;
-  const { weekday, day, monthYear } = formatParts(mainEvent.start);
+  const guestEvents = await events;
   return (
     <footer
       id="footer"
@@ -366,13 +366,25 @@ export function Footer() {
             <p className="mb-5">Jazakumullahu Khairan</p>
           </Fade>
           <Fade delay={210}>
-            <Image
-              src="/wedding-en/images/couple/logo-circle.png"
-              alt=""
-              width={100}
-              height={96}
-              className="mx-auto"
-            />
+            {/* the couple's watercolour painting (the one at the top of the page) in an arched frame */}
+            <div
+              className={[
+                "relative mx-auto mt-4 mb-8 w-[min(300px,80vw)] border border-wd-tan/60 bg-[linear-gradient(180deg,#ffffff,#eef5fb)] px-4 pt-10 pb-5",
+                "[border-radius:50%_50%_22px_22px/110px_110px_22px_22px] shadow-[0_30px_60px_-34px_rgba(17,52,104,0.55)]",
+                "before:pointer-events-none before:absolute before:inset-[8px] before:border before:border-wd-tan/35 before:content-[''] before:[border-radius:50%_50%_15px_15px/102px_102px_15px_15px]",
+              ].join(" ")}
+            >
+              <span className="absolute -top-[21px] left-1/2 -ml-[21px] grid size-[42px] place-items-center rounded-full border border-wd-tan/60 bg-white text-wd-tan shadow-[0_8px_18px_-8px_rgba(17,52,104,0.4)]">
+                <Heart size={16} />
+              </span>
+              <Image
+                src="/wedding-en/images/couple/hero-couple.png"
+                alt={`${groom.en} and ${bride.en}`}
+                width={486}
+                height={489}
+                className="relative mx-auto h-auto w-full"
+              />
+            </div>
           </Fade>
           <Fade delay={280}>
             <h1 className="mb-5 font-satisfy text-4xl leading-[1.1] font-normal text-black">
@@ -381,8 +393,7 @@ export function Footer() {
           </Fade>
           <Fade delay={350}>
             <p className="mb-5">
-              looking forward to seeing you on {`${weekday.en}, ${day} ${monthYear.en}`} at{" "}
-              {formatTime(mainEvent.start).en}.
+              looking forward to seeing you on <NextEventWhen events={guestEvents} />.
             </p>
           </Fade>
           <Fade delay={420}>

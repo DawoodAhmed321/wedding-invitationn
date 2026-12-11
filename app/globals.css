@@ -3,8 +3,8 @@
 @theme inline {
   --font-sans: var(--font-geist-sans);
 
-  /* Fonts of the English page (/en). The --f-* variables are set by next/font in
-     app/layout.tsx and app/en/fonts.ts. */
+  /* Fonts of the invitation. The --f-* variables are set by next/font in
+     app/layout.tsx and app/fonts.ts. */
   --font-yanone: var(--f-yanone), Arial, sans-serif;
   --font-didact: var(--f-didact), Arial, sans-serif;
   --font-sacramento: var(--f-sacramento), Arial, serif;
@@ -18,7 +18,7 @@
   --font-amiri: var(--f-arabic), "Noto Naskh Arabic", serif;
 }
 
-/* Colours of the English page. */
+/* Colours of the invitation. */
 @theme {
   --color-wd-navy: #113468;
   --color-wd-navy-deep: #0b2a57;
@@ -110,7 +110,7 @@
   }
 }
 
-/* Screen heights, so the first screen of /en fits a short phone or a laptop. Declared in this
+/* Screen heights, so the first screen fits a short phone or a laptop. Declared in this
    order on purpose: a later one wins when several match. */
 @custom-variant h900 (@media (max-height: 900px));
 @custom-variant h760 (@media (max-height: 760px));

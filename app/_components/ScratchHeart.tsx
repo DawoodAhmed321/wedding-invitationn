@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
-import { cx } from "../../lib/utils";
+import { cx } from "../lib/utils";
 import { Burst } from "./Burst";
 import { Star } from "./Icons";
 import { useInvite } from "./InviteProvider";

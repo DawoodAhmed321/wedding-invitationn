@@ -2,8 +2,6 @@ import { useSyncExternalStore } from "react";
 
 export { cx } from "./cx";
 
-const noopSubscribe = () => () => {};
-
 /** `true` when the visitor asked their device to reduce motion. */
 export function useReducedMotion(): boolean {
   return useSyncExternalStore(
@@ -14,15 +12,6 @@ export function useReducedMotion(): boolean {
     },
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     () => false,
-  );
-}
-
-/** The site's origin on the client, "" during server rendering. */
-export function useOrigin(): string {
-  return useSyncExternalStore(
-    noopSubscribe,
-    () => window.location.origin,
-    () => "",
   );
 }
 

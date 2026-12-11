@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { invite } from "../../lib/invite";
+import { invite } from "../lib/invite";
 import { Fade } from "./Fade";
 import { ScratchHeart } from "./ScratchHeart";
 import { Container, Flower, H2, paper } from "./ui";

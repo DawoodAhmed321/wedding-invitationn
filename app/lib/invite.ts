@@ -4,7 +4,6 @@
  * Everything marked TODO is a placeholder — replace it before you share the link.
  */
 
-export type Lang = "ur" | "en" | "mix";
 export type Pair<T = string> = { en: T; ur: T };
 
 export type InviteEvent = {
@@ -14,6 +13,8 @@ export type InviteEvent = {
   start: string;
   durationHours: number;
   note?: Pair;
+  /** The programme of the evening, shown on the event's card. `time` is 24-hour "HH:mm". */
+  schedule?: { time: string; what: string }[];
   /** Where this event is held, if it is not the main `venue` below. */
   venue?: { name: Pair; address?: Pair; mapQuery?: string };
 };
@@ -23,6 +24,14 @@ export const invite = {
     groom: { en: "Dawood", ur: "داؤد" },
     bride: { en: "Zainab", ur: "زینب" },
   } satisfies Record<string, Pair>,
+
+  // The welcome above the couple's photos: "<hosts> <line> / Dawood Ahmed / with / Zainab Barlas".
+  welcome: {
+    hosts: "Mrs. Ijaz",
+    line: "warmly welcomes you and requests the honour of your presence at the wedding of her son",
+    groom: "Dawood Ahmed",
+    bride: "Zainab Barlas",
+  },
 
   venue: {
     name: { en: "Grand Royal Banquet", ur: "گرینڈ رائل بینکوئٹ" } satisfies Pair,
@@ -50,6 +59,13 @@ export const invite = {
         en: "Please arrive 15 minutes early.",
         ur: "براہِ کرم پندرہ منٹ پہلے تشریف لائیں۔",
       },
+      // TODO: set the real times.
+      schedule: [
+        { time: "19:00", what: "Arrival of guests" },
+        { time: "20:00", what: "Rasm-e-Hina" },
+        { time: "21:00", what: "Dholki & songs" },
+        { time: "22:00", what: "Dinner" },
+      ],
     },
     {
       id: "nikah",
@@ -60,6 +76,14 @@ export const invite = {
         en: "Please arrive 15 minutes early.",
         ur: "براہِ کرم پندرہ منٹ پہلے تشریف لائیں۔",
       },
+      // TODO: set the real times.
+      schedule: [
+        { time: "19:00", what: "Arrival of guests" },
+        { time: "19:30", what: "Arrival of Baraat" },
+        { time: "20:00", what: "Nikah ceremony" },
+        { time: "21:30", what: "Dinner" },
+        { time: "23:00", what: "Rukhsati" },
+      ],
     },
     {
       id: "walima",
@@ -70,20 +94,14 @@ export const invite = {
         en: "Dinner will be served after the guests arrive.",
         ur: "مہمانوں کی آمد کے بعد کھانا پیش کیا جائے گا۔",
       },
+      // TODO: set the real times.
+      schedule: [
+        { time: "19:00", what: "Arrival of guests" },
+        { time: "20:00", what: "Arrival of the couple" },
+        { time: "21:00", what: "Dinner" },
+      ],
     },
   ] satisfies InviteEvent[],
-
-  // Optional background music files placed in /public/audio.
-  // If a language has no file, a soft built-in ambient sound is used instead
-  // (an Islamic-maqam flavoured one for Urdu). Example:
-  //   ur: "/audio/nasheed.mp3"
-  music: {
-    ur: undefined,
-    en: undefined,
-    mix: undefined,
-  } as Record<Lang, string | undefined>,
-
-  // ───────── Only used by the English page (/en) ─────────
 
   // TODO: the families, shown under each name ("Son of … / Daughter of …").
   family: {
@@ -91,12 +109,12 @@ export const invite = {
     bride: { father: "Mr. Abdur Razak", mother: "Mrs. Abdur Razak" },
   },
 
-  // YouTube video id for the background music on /en (the part after "v=" in the
+  // YouTube video id for the background music (the part after "v=" in the
   // video's address). Leave "" for no music.
   // Note: this is the track the original template used — swap it for your own.
   youtube: "QZng89VxKWg",
 
-  // The photo gallery on /en. Put the pictures in public/wedding-en/images/gallery/ and list
+  // The photo gallery. Put the pictures in public/wedding-en/images/gallery/ and list
   // their file names here, in the order you want them shown. A caption is optional.
   gallery: [
     { file: "1.jpeg", caption: "" },
@@ -107,13 +125,13 @@ export const invite = {
     { file: "6.jpeg", caption: "" },
   ] as { file: string; caption?: string }[],
 
-  // Dress code section on /en. Edit the two lines (or set a line to "" to hide it).
+  // Dress code section. Edit the two lines (or set a line to "" to hide it).
   dressCode: {
     women: "Elegant formal attire in pastel or jewel tones",
     men: "Suit or traditional formal wear",
   },
 
-  // Transportation section on /en. Change, add or delete items. `icon` is one of:
+  // Transportation section. Change, add or delete items. `icon` is one of:
   // "car", "parking", "ride", "bus". Set `items: []` to hide the section.
   transport: {
     intro: "Getting to the venue is easy. Here is how you can arrive.",
@@ -149,5 +167,31 @@ export const invite = {
   rsvpWhatsApp: "",
 };
 
-/** The first event drives the countdown. */
-export const mainEvent = invite.events[0];
+/**
+ * The events one guest is invited to, from the link's `?events=` (event ids, comma-separated),
+ * e.g. /?guest=Muneeb&events=mehndi. No list, or no id that matches, means every event.
+ */
+export function guestEvents(param: string | string[] | null | undefined): InviteEvent[] {
+  const ids = new Set(
+    String(param ?? "")
+      .toLowerCase()
+      .split(",")
+      .map((id) => id.trim()),
+  );
+  const picked = invite.events.filter((ev) => ids.has(ev.id));
+  // in date order, whatever the order in the list above
+  return (picked.length ? picked : invite.events).toSorted((a, b) => a.start.localeCompare(b.start));
+}
+
+/**
+ * Which of these (date-ordered) events the countdown is for: the first one whose day has not
+ * ended yet — the Mehndi until midnight after it, then the Nikah… — or the last one once all are over.
+ */
+export function upcomingIndex(events: InviteEvent[], now: number): number {
+  const i = events.findIndex((ev) => {
+    const endOfDay = new Date(ev.start);
+    endOfDay.setHours(24, 0, 0, 0);
+    return now < endOfDay.getTime();
+  });
+  return i === -1 ? events.length - 1 : i;
+}

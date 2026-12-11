@@ -2,7 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
-import { cleanGuestName, useReducedMotion } from "../../lib/utils";
+import { cleanGuestName, useReducedMotion } from "../lib/utils";
 import { Burst } from "./Burst";
 import { Star } from "./Icons";
 import { useInvite } from "./InviteProvider";
@@ -308,7 +308,7 @@ function Particles({ active }: { active: boolean }) {
   return <canvas ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 size-full" />;
 }
 
-/** The envelope with the visitor's name on it: /en?guest=Ahmed%20Family (also accepts ?to=). */
+/** The envelope with the visitor's name on it: /?guest=Ahmed%20Family (also accepts ?to=). */
 export function GuestEnvelope() {
   const params = useSearchParams();
   return <Envelope guest={cleanGuestName(params.get("guest") ?? params.get("to"))} />;

@@ -22,9 +22,9 @@ function escapeIcs(text: string): string {
   return text.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
 }
 
-export function buildIcs(): string {
+export function buildIcs(events: InviteEvent[]): string {
   const now = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-  const events = invite.events.map((ev) => {
+  const vevents = events.map((ev) => {
     const { start, end } = range(ev);
     return [
       "BEGIN:VEVENT",
@@ -37,21 +37,15 @@ export function buildIcs(): string {
       "END:VEVENT",
     ].join("\r\n");
   });
-  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Wedding Invitation//EN", ...events, "END:VCALENDAR"].join(
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Wedding Invitation//EN", ...vevents, "END:VCALENDAR"].join(
     "\r\n",
   );
 }
 
-export function downloadIcs(): void {
-  const blob = new Blob([buildIcs()], { type: "text/calendar;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "wedding-invitation.ics";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+/** The calendar download for these events: /calendar.ics, plus ?events=… when it is not all of them. */
+export function icsHref(events: InviteEvent[]): string {
+  if (events.length === invite.events.length) return "/calendar.ics";
+  return `/calendar.ics?events=${events.map((ev) => ev.id).join(",")}`;
 }
 
 export function googleCalendarUrl(ev: InviteEvent): string {

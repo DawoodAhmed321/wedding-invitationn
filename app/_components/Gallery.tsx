@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { createPortal } from "react-dom";
-import { cx, useReducedMotion } from "../../lib/utils";
+import { cx, useReducedMotion } from "../lib/utils";
 import { ChevronLeft, ChevronRight, CloseIcon, ExpandIcon } from "./Icons";
 
 /**

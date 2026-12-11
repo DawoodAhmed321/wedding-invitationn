@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { cx } from "../../lib/utils";
+import { cx } from "../lib/utils";
 import { useInvite } from "./InviteProvider";
 
 /**
