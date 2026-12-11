@@ -1,0 +1,153 @@
+/**
+ * ✏️  EDIT THIS FILE to change anything about the invitation.
+ *
+ * Everything marked TODO is a placeholder — replace it before you share the link.
+ */
+
+export type Lang = "ur" | "en" | "mix";
+export type Pair<T = string> = { en: T; ur: T };
+
+export type InviteEvent = {
+  id: string;
+  title: Pair;
+  /** Local wedding time, written as YYYY-MM-DDTHH:mm:00 (no timezone). */
+  start: string;
+  durationHours: number;
+  note?: Pair;
+  /** Where this event is held, if it is not the main `venue` below. */
+  venue?: { name: Pair; address?: Pair; mapQuery?: string };
+};
+
+export const invite = {
+  couple: {
+    groom: { en: "Dawood", ur: "داؤد" },
+    bride: { en: "Zainab", ur: "زینب" },
+  } satisfies Record<string, Pair>,
+
+  venue: {
+    name: { en: "Grand Royal Banquet", ur: "گرینڈ رائل بینکوئٹ" } satisfies Pair,
+    // TODO: add the street address / city (leave "" to hide the line).
+    address: { en: "", ur: "" } satisfies Pair,
+    // What Google Maps should search for. Add the city for an accurate pin,
+    // e.g. "Grand Royal Banquet, Karachi".
+    mapQuery: "Grand Royal Banquet",
+  },
+
+  // TODO: replace these placeholder dates, times and events.
+  events: [
+    {
+      id: "mehndi",
+      title: { en: "Mehndi", ur: "مہندی" },
+      // The Mehndi is held somewhere else; the other events use the main venue below.
+      venue: {
+        name: { en: "Mahek Shadi Hall", ur: "مہک شادی ہال" },
+        address: { en: "Muridke", ur: "مریدکے" },
+        mapQuery: "Mahek Shadi Hall, Muridke",
+      },
+      start: "2026-12-31T19:00:00",
+      durationHours: 4,
+      note: {
+        en: "Please arrive 15 minutes early.",
+        ur: "براہِ کرم پندرہ منٹ پہلے تشریف لائیں۔",
+      },
+    },
+    {
+      id: "nikah",
+      title: { en: "Nikah", ur: "نکاح" },
+      start: "2027-01-01T19:00:00",
+      durationHours: 4,
+      note: {
+        en: "Please arrive 15 minutes early.",
+        ur: "براہِ کرم پندرہ منٹ پہلے تشریف لائیں۔",
+      },
+    },
+    {
+      id: "walima",
+      title: { en: "Walima", ur: "ولیمہ" },
+      start: "2027-01-02T19:00:00",
+      durationHours: 4,
+      note: {
+        en: "Dinner will be served after the guests arrive.",
+        ur: "مہمانوں کی آمد کے بعد کھانا پیش کیا جائے گا۔",
+      },
+    },
+  ] satisfies InviteEvent[],
+
+  // Optional background music files placed in /public/audio.
+  // If a language has no file, a soft built-in ambient sound is used instead
+  // (an Islamic-maqam flavoured one for Urdu). Example:
+  //   ur: "/audio/nasheed.mp3"
+  music: {
+    ur: undefined,
+    en: undefined,
+    mix: undefined,
+  } as Record<Lang, string | undefined>,
+
+  // ───────── Only used by the English page (/en) ─────────
+
+  // TODO: the families, shown under each name ("Son of … / Daughter of …").
+  family: {
+    groom: { father: "Mr. Ijaz", mother: "Mrs. Ijaz" },
+    bride: { father: "Mr. Abdur Razak", mother: "Mrs. Abdur Razak" },
+  },
+
+  // YouTube video id for the background music on /en (the part after "v=" in the
+  // video's address). Leave "" for no music.
+  // Note: this is the track the original template used — swap it for your own.
+  youtube: "QZng89VxKWg",
+
+  // The photo gallery on /en. Put the pictures in public/wedding-en/images/gallery/ and list
+  // their file names here, in the order you want them shown. A caption is optional.
+  gallery: [
+    { file: "1.jpeg", caption: "" },
+    { file: "2.jpeg", caption: "" },
+    { file: "3.jpeg", caption: "" },
+    { file: "4.jpeg", caption: "" },
+    { file: "5.jpeg", caption: "" },
+    { file: "6.jpeg", caption: "" },
+  ] as { file: string; caption?: string }[],
+
+  // Dress code section on /en. Edit the two lines (or set a line to "" to hide it).
+  dressCode: {
+    women: "Elegant formal attire in pastel or jewel tones",
+    men: "Suit or traditional formal wear",
+  },
+
+  // Transportation section on /en. Change, add or delete items. `icon` is one of:
+  // "car", "parking", "ride", "bus". Set `items: []` to hide the section.
+  transport: {
+    intro: "Getting to the venue is easy. Here is how you can arrive.",
+    // TODO: replace these placeholders with the real details.
+    items: [
+      { icon: "bus", title: "Guest Transport", text: "Will collect guests from home to the venue." },
+      { icon: "car", title: "By car", text: "Parking is available at the venue." },
+      { icon: "ride", title: "Taxi or ride-hailing", text: "Drop-off is at the main entrance of the banquet hall." },
+    ] as { icon: string; title: string; text: string }[],
+  },
+
+  // "Looking forward to seeing you": the people eagerly awaiting the guests, as on a desi
+  // wedding card (any number of people, shown in this order). `relation` is optional ("Uncle", "Aunt" ...): leave it
+  // out for a name on its own. TODO: replace these placeholders with the real names.
+  lookingForward: [
+    // TODO: replace these placeholder names and numbers. `phone` is optional: with it, a phone icon
+    // appears before the name and dials that number when tapped (include the country code);
+    // without it the name just gets a small diamond.
+    { name: "Mr & Mrs Iqbal", relation: "", phone: "+92 300 0000001" },
+    { name: "Mr & Mrs Sikandar", relation: "" },
+    { name: "Mr & Mrs Zeeshan", relation: "", phone: "+92 300 0000002" },
+    { name: "Mr & Mrs Shehbaz", relation: "", },
+    { name: "Mr & Mrs Ishaque", relation: "",  },
+    { name: "Mr & Mrs Waseem", relation: "" },
+    { name: "Mr & Mrs Ishfaque", relation: "",  },
+    { name: "Mr & Mrs Zaheer", relation: "", },
+    { name: "Muhammad Talha", relation: "", phone: "+92 300 0000005" },
+    { name: "All Cousins and Siblings",  },
+  ] as { name: string; relation?: string; phone?: string }[],
+
+  // Optional "RSVP on WhatsApp" button under those names. Put a WhatsApp number here, digits only
+  // with the country code (e.g. "923001234567"). Leave "" and no button is shown.
+  rsvpWhatsApp: "",
+};
+
+/** The first event drives the countdown. */
+export const mainEvent = invite.events[0];
