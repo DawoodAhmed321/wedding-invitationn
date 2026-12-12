@@ -12,6 +12,9 @@ export type InviteEvent = {
   /** Local wedding time, written as YYYY-MM-DDTHH:mm:00 (no timezone). */
   start: string;
   durationHours: number;
+  /** When the event ends, 24-hour "HH:mm" (e.g. "21:00"): the card then shows "6:00 PM – 9:00 PM"
+      instead of "6:00 PM onwards", and calendars use it instead of `durationHours`. */
+  until?: string;
   note?: Pair;
   /** The programme of the evening, shown on the event's card. `time` is 24-hour "HH:mm". */
   schedule?: { time: string; what: string }[];
@@ -53,52 +56,50 @@ export const invite = {
         address: { en: "Muridke", ur: "مریدکے" },
         mapQuery: "Mahek Shadi Hall, Muridke",
       },
-      start: "2026-12-31T19:00:00",
-      durationHours: 4,
+      start: "2026-12-31T18:00:00",
+      until: "21:00",
+      durationHours: 3,
       note: {
         en: "Please arrive 15 minutes early.",
         ur: "براہِ کرم پندرہ منٹ پہلے تشریف لائیں۔",
       },
-      // TODO: set the real times.
+      // TODO: check these times (they fit the 6:00–9:00 PM window).
       schedule: [
-        { time: "19:00", what: "Arrival of guests" },
-        { time: "20:00", what: "Rasm-e-Hina" },
-        { time: "21:00", what: "Dholki & songs" },
-        { time: "22:00", what: "Dinner" },
+        { time: "18:00", what: "Arrival of guests" },
+        { time: "19:00", what: "Rasm-e-Hina" },
+        { time: "19:30", what: "Dholki & songs" },
+        { time: "20:30", what: "Dinner" },
       ],
     },
     {
-      id: "nikah",
-      title: { en: "Nikah", ur: "نکاح" },
-      start: "2027-01-01T19:00:00",
+      id: "barat",
+      title: { en: "Barat", ur: "بارات" },
+      start: "2027-01-01T17:00:00",
       durationHours: 4,
       note: {
         en: "Please arrive 15 minutes early.",
         ur: "براہِ کرم پندرہ منٹ پہلے تشریف لائیں۔",
       },
-      // TODO: set the real times.
       schedule: [
-        { time: "19:00", what: "Arrival of guests" },
-        { time: "19:30", what: "Arrival of Baraat" },
-        { time: "20:00", what: "Nikah ceremony" },
-        { time: "21:30", what: "Dinner" },
-        { time: "23:00", what: "Rukhsati" },
+        { time: "17:00", what: "Sehra Bandi" },
+        { time: "17:30", what: "Departure of Barat" },
       ],
     },
     {
       id: "walima",
       title: { en: "Walima", ur: "ولیمہ" },
-      start: "2027-01-02T19:00:00",
-      durationHours: 4,
+      start: "2027-01-02T18:00:00",
+      until: "21:00",
+      durationHours: 3,
       note: {
         en: "Dinner will be served after the guests arrive.",
         ur: "مہمانوں کی آمد کے بعد کھانا پیش کیا جائے گا۔",
       },
-      // TODO: set the real times.
+      // TODO: check these times (they fit the 6:00–9:00 PM window).
       schedule: [
-        { time: "19:00", what: "Arrival of guests" },
-        { time: "20:00", what: "Arrival of the couple" },
-        { time: "21:00", what: "Dinner" },
+        { time: "18:00", what: "Arrival of guests" },
+        { time: "19:00", what: "Arrival of the couple" },
+        { time: "20:00", what: "Dinner" },
       ],
     },
   ] satisfies InviteEvent[],
@@ -150,15 +151,15 @@ export const invite = {
     // TODO: replace these placeholder names and numbers. `phone` is optional: with it, a phone icon
     // appears before the name and dials that number when tapped (include the country code);
     // without it the name just gets a small diamond.
-    { name: "Mr & Mrs Iqbal", relation: "", phone: "+92 300 0000001" },
+    { name: "Mr & Mrs Iqbal", relation: "", phone: "+92 300 4538670" },
     { name: "Mr & Mrs Sikandar", relation: "" },
-    { name: "Mr & Mrs Zeeshan", relation: "", phone: "+92 300 0000002" },
+    { name: "Mr & Mrs Zeeshan", relation: "", phone: "+92 332 4366232" },
     { name: "Mr & Mrs Shehbaz", relation: "", },
     { name: "Mr & Mrs Ishaque", relation: "",  },
     { name: "Mr & Mrs Waseem", relation: "" },
     { name: "Mr & Mrs Ishfaque", relation: "",  },
     { name: "Mr & Mrs Zaheer", relation: "", },
-    { name: "Muhammad Talha", relation: "", phone: "+92 300 0000005" },
+    { name: "Muhammad Talha", relation: "", phone: "+92 326 4627930" },
     { name: "All Cousins and Siblings",  },
   ] as { name: string; relation?: string; phone?: string }[],
 
@@ -185,7 +186,7 @@ export function guestEvents(param: string | string[] | null | undefined): Invite
 
 /**
  * Which of these (date-ordered) events the countdown is for: the first one whose day has not
- * ended yet — the Mehndi until midnight after it, then the Nikah… — or the last one once all are over.
+ * ended yet — the Mehndi until midnight after it, then the Barat… — or the last one once all are over.
  */
 export function upcomingIndex(events: InviteEvent[], now: number): number {
   const i = events.findIndex((ev) => {

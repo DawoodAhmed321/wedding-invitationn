@@ -13,6 +13,13 @@ function stamp(d: Date): string {
 function range(ev: InviteEvent): { start: string; end: string } {
   const s = new Date(ev.start);
   const e = new Date(s.getTime() + ev.durationHours * 3_600_000);
+  if (ev.until) {
+    // ends at that time on the same day (or the next day, for a time past midnight)
+    const [h, m] = ev.until.split(":").map(Number);
+    e.setTime(s.getTime());
+    e.setHours(h, m || 0, 0, 0);
+    if (e <= s) e.setDate(e.getDate() + 1);
+  }
   return { start: stamp(s), end: stamp(e) };
 }
 

@@ -12,7 +12,7 @@ import { Btn, Container, Flower, HeartRule, NARROW } from "./ui";
 
 /** "Counting down to our big day": a wedding card with four gold-ringed circles. */
 export function Countdown({ events }: { events: Promise<InviteEvent[]> }) {
-  // counts down to the guest's next event: the Mehndi, then (the day after it) the Nikah…
+  // counts down to the guest's next event: the Mehndi, then (the day after it) the Barat…
   const mainEvent = useNextEvent(use(events));
   const { weekday, day, monthYear } = formatParts(mainEvent.start);
   return (

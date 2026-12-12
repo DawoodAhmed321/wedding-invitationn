@@ -92,7 +92,7 @@ function EventCard({ ev }: { ev: InviteEvent }) {
         </span>
       </div>
       <p className="mt-3 font-cormorant text-xl font-semibold text-wd-steel italic">
-        {formatTime(ev.start).en} onwards
+        {ev.until ? `${formatTime(ev.start).en} – ${formatClock(ev.until)}` : `${formatTime(ev.start).en} onwards`}
       </p>
 
       {ev.schedule?.length ? (

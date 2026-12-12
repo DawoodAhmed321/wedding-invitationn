@@ -23,7 +23,7 @@ The page is a React + Tailwind port of the open-source template [The Wedding of 
 
 Add `?guest=Name` to the link and the envelope greets that person: `/?guest=Ahmed%20Family`.
 
-Add `&events=` to invite someone to only some events, using the event `id`s from `invite.ts` separated by commas: `/?guest=Muneeb&events=mehndi` or `/?guest=Ahmed%20Family&events=nikah,walima`. That guest sees only those event cards; the countdown, footer date and calendar download follow their first event. Without `events` (or with no id that matches) every event is shown. A guest who edits the link can change what they see, so this is a convenience, not a lock.
+Add `&events=` to invite someone to only some events, using the event `id`s from `invite.ts` separated by commas: `/?guest=Muneeb&events=mehndi` or `/?guest=Ahmed%20Family&events=barat,walima`. That guest sees only those event cards; the countdown, footer date and calendar download follow their first event. Without `events` (or with no id that matches) every event is shown. A guest who edits the link can change what they see, so this is a convenience, not a lock.
 
 ## Link preview
 
